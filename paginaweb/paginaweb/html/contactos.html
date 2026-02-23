@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contactos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="menu">
+
+<img src="png.png" class="logo">
+
+<div class="menu-links" id="menuLinks">
+<a href="index.html">INICIO</a>
+<a href="galeria.html">GALERÍA</a>
+<a href="estilos.html">ESTILOS FOTOGRÁFICOS</a>
+<a href="herramientas.html">HERRAMIENTAS DIGITALES</a>
+</div>
+
+<a class="btn-contacto" href="contactos.html">CONTACTOS</a>
+
+<div class="hamburguesa" onclick="toggleMenu()">☰</div>
+
+</header>
+
+<section class="contact-container">
+
+<form class="contact-card" id="contactForm">
+
+<label>NOMBRE</label>
+<input type="text" id="nombre" placeholder="Ej: Juan Pérez">
+
+<label>CORREO ELECTRÓNICO</label>
+<input type="email" id="correo" placeholder="Ej: correo@ejemplo.com">
+
+<label>ASUNTO</label>
+<input type="text" id="asunto" placeholder="Ej: Consulta general">
+
+<label>MENSAJE</label>
+<textarea id="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..."></textarea>
+
+<button type="submit">ENVIAR MENSAJE</button>
+
+<p class="note">Tus datos serán usados únicamente para fines de contacto.</p>
+
+</form>
+
+</section>
+
+</div>
+
+<footer class="footer">
+<p>© 2026 Fotografía Digital – Todos los derechos reservados</p>
+<div class="redes">
+<a href="#">Instagram</a>
+<a href="#">Facebook</a>
+<a href="#">Pinterest</a>
+</div>
+</footer>
+
+<!-- BOTÓN VOLVER ARRIBA -->
+<button id="btnTop">↑</button>
+
+<script>
+
+/* MENU HAMBURGUESA */
+function toggleMenu(){
+document.getElementById("menuLinks").classList.toggle("active");
+}
+
+/* VALIDACIÓN FORMULARIO */
+document.getElementById("contactForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+let nombre = document.getElementById("nombre").value;
+let correo = document.getElementById("correo").value;
+let asunto = document.getElementById("asunto").value;
+let mensaje = document.getElementById("mensaje").value;
+
+if(nombre === "" || correo === "" || asunto === "" || mensaje === ""){
+alert("Por favor completa todos los campos.");
+return;
+}
+
+if(!correo.includes("@")){
+alert("Ingresa un correo válido.");
+return;
+}
+
+alert("Mensaje enviado correctamente.");
+this.reset();
+});
+
+/* BOTÓN VOLVER ARRIBA */
+const btnTop = document.getElementById("btnTop");
+
+window.onscroll = function(){
+if(document.body.scrollTop > 200 || document.documentElement.scrollTop > 200){
+btnTop.style.display = "block";
+} else {
+btnTop.style.display = "none";
+}
+};
+
+btnTop.addEventListener("click", function(){
+window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+</script>
+
+</body>
+</html>
